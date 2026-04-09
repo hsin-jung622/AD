@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<title>Thryve — 電商主圖 v2</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,600;1,300;1,600&family=Noto+Serif+TC:wght@300;400;600;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cream: #f8f3eb;
+  --brown-dark: #2c1a0e;
+  --brown-mid: #7a4a1a;
+  --brown-light: #c4935a;
+  --gold: #c8973a;
+  --gold-light: #e8c97a;
+  --green-deep: #2a3d1a;
+  --text-main: #1e1008;
+  --text-muted: #9a7a5a;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: #d8cfc4;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 40px;
+}
+
+/* 1080×1080 canvas */
+.canvas {
+  width: 1080px;
+  height: 1080px;
+  background: var(--cream);
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  grid-template-rows: 72px 1fr 240px 80px;
+  grid-template-columns: 1fr;
+}
+
+/* ─── TOP BAR ─── */
+.top-bar {
+  grid-row: 1;
+  background: var(--brown-dark);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 56px;
+  z-index: 10;
+}
+.top-brand {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--gold-light);
+  letter-spacing: 5px;
+  text-transform: uppercase;
+}
+.top-awards {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+.top-awards span {
+  font-family: 'Noto Serif TC', serif;
+  font-size: 11px;
+  color: rgba(232,201,122,0.65);
+  letter-spacing: 2px;
+}
+.sep { color: rgba(232,201,122,0.25) !important; }
+
+/* ─── MIDDLE: PRODUCT HERO ─── */
+.hero {
+  grid-row: 2;
+  display: grid;
+  grid-template-columns: 420px 1fr;
+  position: relative;
+}
+
+/* Left: product visual */
+.product-side {
+  position: relative;
+  background: linear-gradient(150deg, #ede4d4 0%, #ddd0bb 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.product-side::before {
+  content: '';
+  position: absolute;
+  width: 500px; height: 500px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(200,151,58,0.18) 0%, transparent 65%);
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+}
+.product-side::after {
+  content: '';
+  position: absolute;
+  width: 320px; height: 320px;
+  border-radius: 50%;
+  border: 1px solid rgba(200,151,58,0.2);
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.mushroom-container {
+  position: relative;
+  z-index: 5;
+  animation: float 5s ease-in-out infinite;
+}
+
+/* Right: copy */
+.copy-side {
+  padding: 60px 56px 40px 50px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: var(--cream);
+  position: relative;
+}
+.copy-side::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 10%; bottom: 10%;
+  width: 1px;
+  background: linear-gradient(to bottom, transparent, rgba(200,151,58,0.4), transparent);
+}
+
+.product-category {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  animation: fadeUp 0.5s ease both 0.2s;
+}
+.category-line {
+  width: 32px; height: 1.5px;
+  background: var(--gold);
+}
+.category-text {
+  font-family: 'Noto Serif TC', serif;
+  font-size: 11px;
+  font-weight: 300;
+  color: var(--gold);
+  letter-spacing: 4px;
+}
+
+.product-name-block {
+  animation: fadeUp 0.5s ease both 0.35s;
+}
+.product-name-zh {
+  font-family: 'Noto Serif TC', serif;
+  font-size: 64px;
+  font-weight: 900;
+  color: var(--brown-dark);
+  line-height: 1;
+  letter-spacing: 4px;
+}
+.product-name-zh em {
+  color: var(--brown-mid);
+  font-style: normal;
+}
+.product-name-en {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 16px;
+  font-weight: 300;
+  color: var(--text-muted);
+  letter-spacing: 2px;
+  margin-top: 8px;
+}
+
+.tagline {
+  font-family: 'Noto Serif TC', serif;
+  font-size: 15px;
+  font-weight: 300;
+  color: var(--brown-mid);
+  letter-spacing: 2px;
+  line-height: 2;
+  border-left: 2px solid var(--gold);
+  padding-left: 14px;
+  animation: fadeUp 0.5s ease both 0.5s;
+}
+
+/* Features grid */
+.features {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  animation: fadeUp 0.5s ease both 0.6s;
+}
+.feature-item {
+  background: rgba(200,151,58,0.08);
+  border: 1px solid rgba(200,151,58,0.2);
+  padding: 14px 16px;
+  position: relative;
+}
+.feature-item::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 3px; height: 100%;
+  background: var(--gold);
+}
+.feature-val {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--brown-dark);
+  line-height: 1;
+}
+.feature-val sup { font-size: 13px; }
+.feature-label {
+  font-family: 'Noto Serif TC', serif;
+  font-size: 10px;
+  font-weight: 300;
+  color: var(--text-muted);
+  letter-spacing: 2px;
+  margin-top: 3px;
+}
+
+/* ─── BOTTOM INFO BAND ─── */
+.info-band {
+  grid-row: 3;
+  background: #f2ebe0;
+  border-top: 1px solid rgba(200,151,58,0.25);
+  display: grid;
+  grid-template-columns: 1fr 1px 1fr 1px 1fr;
+  align-items: stretch;
+}
+.info-divider {
+  background: rgba(200,151,58,0.2);
+}
+.info-block {
+  padding: 36px 44px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  animation: fadeUp 0.5s ease both 0.7s;
+}
+.info-block-title {
+  font-family: 'Noto Serif TC', serif;
+  font-size: 11px;
+  font-weight: 300;
+  color: var(--gold);
+  letter-spacing: 4px;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+}
+.info-block-body {
+  font-family: 'Noto Serif TC', serif;
+  font-size: 15px;
+  color: var(--brown-dark);
+  letter-spacing: 1px;
+  line-height: 1.9;
+  font-weight: 400;
+}
+.info-block-body strong {
+  color: var(--brown-mid);
+  font-weight: 600;
+}
+
+/* ─── FOOTER BAR ─── */
+.footer-bar {
+  grid-row: 4;
+  background: var(--brown-dark);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 56px;
+}
+.footer-left {
+  font-family: 'Noto Serif TC', serif;
+  font-size: 11px;
+  color: rgba(232,201,122,0.5);
+  letter-spacing: 3px;
+}
+.footer-price {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+.price-label-sm {
+  font-family: 'Noto Serif TC', serif;
+  font-size: 10px;
+  color: rgba(232,201,122,0.5);
+  letter-spacing: 2px;
+}
+.price-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 36px;
+  font-weight: 600;
+  color: var(--gold-light);
+  letter-spacing: 1px;
+  line-height: 1;
+}
+.price-num sup { font-size: 16px; }
+.footer-cta {
+  font-family: 'Noto Serif TC', serif;
+  font-size: 12px;
+  color: var(--brown-dark);
+  letter-spacing: 3px;
+  background: var(--gold);
+  padding: 12px 28px;
+  cursor: pointer;
+  border: none;
+  font-weight: 600;
+  transition: background 0.2s;
+}
+.footer-cta:hover { background: var(--gold-light); }
+
+/* Animations */
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Gold award seal */
+.seal {
+  position: absolute;
+  bottom: 28px;
+  right: 28px;
+  width: 88px; height: 88px;
+  background: var(--brown-dark);
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--gold);
+  box-shadow: 0 0 0 4px rgba(200,151,58,0.15), 0 6px 24px rgba(0,0,0,0.25);
+  z-index: 20;
+  animation: popIn 0.5s cubic-bezier(0.34,1.56,0.64,1) both 1s;
+}
+.seal-top { font-family: 'Noto Serif TC', serif; font-size: 8.5px; color: rgba(232,201,122,0.75); letter-spacing: 1px; }
+.seal-main { font-family: 'Noto Serif TC', serif; font-size: 13px; color: var(--gold-light); font-weight: 600; letter-spacing: 1px; margin: 2px 0; }
+.seal-sub { font-family: 'Noto Serif TC', serif; font-size: 8px; color: rgba(232,201,122,0.55); letter-spacing: 1px; }
+
+@keyframes popIn {
+  from { opacity: 0; transform: scale(0.6) rotate(-15deg); }
+  to { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+</style>
+</head>
+<body>
+<div class="canvas">
+
+  <!-- TOP BAR -->
+  <div class="top-bar">
+    <div class="top-brand">Thryve Superfoods</div>
+    <div class="top-awards">
+      <span>🏅 國家品牌玉山獎</span>
+      <span class="sep">|</span>
+      <span>🇹🇼 2024 巴黎奧運台灣館指定品牌</span>
+      <span class="sep">|</span>
+      <span>台中霧峰 · 深耕 20 年</span>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <div class="hero">
+
+    <!-- Product visual -->
+    <div class="product-side">
+      <div class="mushroom-container">
+        <svg width="340" height="340" viewBox="0 0 340 340" xmlns="http://www.w3.org/2000/svg">
+          <!-- Drop shadow -->
+          <ellipse cx="170" cy="298" rx="72" ry="12" fill="rgba(0,0,0,0.1)"/>
+          <!-- Stem -->
+          <rect x="146" y="194" width="48" height="88" rx="22" fill="#8a5820"/>
+          <rect x="158" y="194" width="16" height="88" rx="10" fill="rgba(255,210,120,0.15)"/>
+          <!-- Cap base shadow -->
+          <ellipse cx="170" cy="196" rx="120" ry="22" fill="#5a3210" opacity="0.6"/>
+          <!-- Cap main -->
+          <path d="M46 164 Q38 100 170 78 Q302 100 294 164 Q250 196 170 196 Q90 196 46 164Z" fill="#b86520"/>
+          <!-- Cap shading layer -->
+          <path d="M55 158 Q50 105 170 85 Q280 108 286 155" fill="none" stroke="rgba(255,220,100,0.3)" stroke-width="6" stroke-linecap="round"/>
+          <!-- Growth rings -->
+          <path d="M70 176 Q65 118 170 100 Q275 118 270 176" fill="none" stroke="rgba(40,15,0,0.3)" stroke-width="3"/>
+          <path d="M95 186 Q90 135 170 118 Q250 135 245 186" fill="none" stroke="rgba(40,15,0,0.2)" stroke-width="2"/>
+          <path d="M118 192 Q115 150 170 134 Q225 150 222 192" fill="none" stroke="rgba(40,15,0,0.15)" stroke-width="1.5"/>
+          <!-- Highlight gloss -->
+          <path d="M105 148 Q115 105 170 90 Q210 100 232 128" fill="none" stroke="rgba(255,240,180,0.45)" stroke-width="5" stroke-linecap="round"/>
+          <!-- Spore dots -->
+          <circle cx="120" cy="155" r="4" fill="rgba(255,210,80,0.4)"/>
+          <circle cx="165" cy="132" r="3.5" fill="rgba(255,210,80,0.4)"/>
+          <circle cx="210" cy="158" r="4" fill="rgba(255,210,80,0.4)"/>
+          <circle cx="142" cy="172" r="3" fill="rgba(255,210,80,0.3)"/>
+          <circle cx="196" cy="170" r="3" fill="rgba(255,210,80,0.3)"/>
+          <!-- Roots -->
+          <path d="M158 282 Q142 300 120 308" stroke="#6a4010" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.5"/>
+          <path d="M182 282 Q198 300 220 308" stroke="#6a4010" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.5"/>
+          <!-- Capsule product -->
+          <rect x="220" y="55" width="86" height="36" rx="18" fill="#c8973a" opacity="0.95"/>
+          <rect x="220" y="55" width="43" height="36" rx="18" fill="#a07820" opacity="0.6"/>
+          <text x="263" y="78" text-anchor="middle" font-size="13" fill="#2c1a0e" font-family="Noto Serif TC" font-weight="700" letter-spacing="2">膠 囊</text>
+        </svg>
+      </div>
+
+      <!-- Award seal -->
+      <div class="seal">
+        <div class="seal-top">國家品牌</div>
+        <div class="seal-main">玉山獎</div>
+        <div class="seal-sub">YUSHAN AWARD</div>
+      </div>
+    </div>
+
+    <!-- Copy -->
+    <div class="copy-side">
+      <div class="product-category">
+        <div class="category-line"></div>
+        <div class="category-text">頂級保健系列</div>
+      </div>
+
+      <div class="product-name-block">
+        <div class="product-name-zh">頂級<em>牛樟芝</em><br>膠囊</div>
+        <div class="product-name-en">Premium Antrodia Cinnamomea Capsule</div>
+      </div>
+
+      <div class="tagline">
+        護肝 · 提升免疫 · 補充活力<br>
+        台灣珍稀原生菌種，子實體嚴選
+      </div>
+
+      <div class="features">
+        <div class="feature-item">
+          <div class="feature-val">12.5<sup>%</sup></div>
+          <div class="feature-label">三萜類活性成分</div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-val">300<sup>+</sup></div>
+          <div class="feature-label">食安檢測項目</div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-val">20<sup>年</sup></div>
+          <div class="feature-label">霧峰深耕栽培</div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-val">60<sup>顆</sup></div>
+          <div class="feature-label">每盒份量</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- INFO BAND -->
+  <div class="info-band">
+    <div class="info-block">
+      <div class="info-block-title">產品特色</div>
+      <div class="info-block-body">
+        自然復育法培育<br>
+        <strong>野生馴化 · 天地融合</strong><br>
+        師法自然，萬物皆師
+      </div>
+    </div>
+    <div class="info-divider"></div>
+    <div class="info-block">
+      <div class="info-block-title">品牌認證</div>
+      <div class="info-block-body">
+        行政院藥毒所核准<br>
+        <strong>TAF 全國認證</strong>實驗室<br>
+        315項西藥零檢出
+      </div>
+    </div>
+    <div class="info-divider"></div>
+    <div class="info-block">
+      <div class="info-block-title">適合族群</div>
+      <div class="info-block-body">
+        上班族 · 銀髮族<br>
+        <strong>護肝需求者</strong><br>
+        體力調養首選
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER BAR -->
+  <div class="footer-bar">
+    <div class="footer-left">祐全生物科技有限公司 · twyoucan.com</div>
+    <div class="footer-price">
+      <span class="price-label-sm">建議售價</span>
+      <span class="price-num" style="font-size:20px;letter-spacing:0">請洽官網</span>
+    </div>
+    <button class="footer-cta">立即選購 →</button>
+  </div>
+
+</div>
+</body>
+</html>
